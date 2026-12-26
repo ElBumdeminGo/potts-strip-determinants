@@ -1,0 +1,392 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{1B2F46}
+\definecolor{accent}{HTML}{875020}
+\definecolor{slate}{HTML}{445C70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={Chromatic transfer determinants on cyclic Potts strips},
+  pdfauthor={OpenAI Codex (AI-generated research note)}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.45pt}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries STATISTICAL MECHANICS}
+\fancyhead[R]{\sffamily\small\color{slate}Cyclic Potts strips}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}AI-generated research note \enspace / \enspace v1.0.0 \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\newcommand{\topic}[1]{\par\addvspace{9pt}{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont\color{ink}#1\par}\nobreak}
+\newcommand{\tagline}[1]{\textcolor{accent}{\textbf{#1}}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tri}{\mathrm{tri}}
+\newcommand{\hc}{\mathrm{hc}}
+\newcommand{\sq}{\mathrm{sq}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\raggedbottom
+\begin{document}
+\color{ink}
+\titleline{Chromatic transfer determinants\\on cyclic Potts strips}
+\medskip
+At zero temperature, a ground state of the $q$-state Potts antiferromagnet
+is a proper colouring of the underlying graph. On a strip, a transfer matrix
+adds one repeating section. Even when its eigenvalues are complicated, their
+product can factor into a few linear terms.
+
+Chang and Shrock [1, Sec.~VIII] conjectured two such factorizations.
+We prove both by computing determinants on spaces of planar connectivities.
+The triangular formula also gives the previously unspecified sign.
+For the square lattice we determine exactly how many factors of $q-1$
+occur in each sector.
+
+\topic{1 \quad Results}
+The width is $L$, the transverse boundary is free, and the longitudinal
+boundary is periodic. Fix the number of marked clusters $0\le d\le L$
+throughout. Write $T_\Lambda$ for the \emph{reduced} chromatic matrix
+$T_{\Lambda,L,d}$ of [1]. For width $m$, let $n_m$ be the square or triangular
+sector dimension and $h_m$ the honeycomb dimension. Zero-dimensional sectors
+have determinant one. Section 2 gives explicit dimension formulas.
+
+\tagline{Theorem 1 \quad Triangular strips.}
+For every $L\ge2$,
+\begin{align}
+ \det T_{\tri}&=(-1)^{Ln_L-a-b}(q-2)^a(q-3)^b, \label{eq:tri}\\[-2pt]
+ a&=2n_{L-1}+(L-2)n_{L-2},\qquad b=(L-2)n_{L-1}.\notag
+\end{align}
+This proves [1, Eqs.~(8.9)--(8.11)]. A factorization with independent
+longitudinal edge weights follows from the same proof.
+
+\tagline{Theorem 2 \quad Honeycomb strips.}
+For odd $L\ge3$, one transfer period consists of two alternating layers and
+\begin{equation}
+ \det T_{\hc}=(q-1)^{(L+1)h_{L-1}}(q-2)^{(L-1)h_{L-2}} .
+ \label{eq:hc}
+\end{equation}
+This proves [1, Eqs.~(8.17)--(8.19)]. The odd-width assumption supplies a
+free site that travels between the two ends of the strip.
+
+\tagline{Theorem 3 \quad Square strips.}
+For every $L\ge2$, let $f_m$ count the unrestricted planar states at width
+$m$ with no unmarked singleton. Then
+\begin{equation}
+ \dim\ker T_{\sq}(1)=\ord_{q=1}\det T_{\sq}(q)=f_{L-1}.
+ \label{eq:sq}
+\end{equation}
+This explains the factor observed in [1, Sec.~VIII.A]. For $1\le d<L$
+the exponent is positive, as one can partition the $L-1$ sites into $d$
+consecutive marked blocks. For $d=0$ a single block suffices when $L\ge3$,
+whereas $f_1=0$ for $d=0$. We make no claim about the other square-lattice
+zeros or the even-width honeycomb determinant.
+
+\newpage
+\titleline{The connectivity space}
+\topic{2 \quad Marked partitions and the chromatic projection}
+We use the transfer convention of [1, Sec.~II] and [2, Eqs.~(2.7)--(2.8)].
+The variable $q$ is initially indeterminate. Polynomial identities obtained
+over the rational function field extend to all specializations.
+
+\tagline{Basis.}
+On a disk place $m$ sites followed by $d$ roots in boundary order.
+A basis of $V_m$ consists of noncrossing partitions in which the roots
+are in distinct blocks, each meeting at least one site. A block containing a
+root is marked. Equivalently, these are the top connectivities with $d$
+ordered bridges to a fixed lower boundary [3, Sec.~2.2]. The roots enforce
+visibility and the order of the marked blocks. The full dimension is the
+ballot number [4]
+\[
+ Z_m=\dim V_m=\binom{2m}{m+d}-\binom{2m}{m+d+1}.
+\]
+A binomial coefficient is zero outside its range. In particular
+$Z_0=\mathbf{1}_{d=0}$ and $Z_m=0$ for $d>m$.
+
+\tagline{Local operations.}
+$J_i$ joins the blocks of sites $i,i+1$. Let $R_i:V_m\to V_{m-1}$ delete
+site $i$, paying a factor $q$ if it was an unmarked singleton. Let $I_i$
+insert an unmarked singleton at position $i$. Then $R_i I_i=qI$ and $D_i=I_iR_i$ detaches
+that site. Any operation merging roots or leaving a root without a site
+gives zero, as it would lower the bridge count. Joins commute with one
+another, as do detachments. $D_i$ commutes with joins away from $i$.
+For either endpoint $j$ of edge $i$ one has
+\begin{equation}
+ J_i^2=J_i,\quad D_j^2=qD_j,\quad
+ J_iD_jJ_i=J_i,\quad D_jJ_iD_j=D_j. \label{eq:local}
+\end{equation}
+For the last two relations, detaching from a joined pair and reattaching
+restores the pair, and attaching a fresh singleton and detaching it
+restores the singleton. Neither move closes a component.
+
+\tagline{Compression.}
+Write $P_i=I-J_i$ and $H_E=\prod_{i\in E}P_i$ for a set of path edges.
+Call a partition allowed if no edge of $E$ lies inside a block. $H_E$
+kills every forbidden partition and sends each allowed one to itself plus
+forbidden terms. Thus its image has basis $H_E e_\pi$ for allowed $\pi$.
+For a full transfer $M H_E$, deleting the forbidden rows and columns
+therefore gives the matrix of $H_E M|_{\im H_E}$ in this basis.
+This identifies the compression even at values where more columns vanish.
+
+\tagline{Dimensions.}
+For $0\le s\le m$ use the count
+\[
+ c(m,s)=\sum_{j=0}^{s}(-1)^j\binom{s}{j}Z_{m-j}.
+\]
+Contracting any $j$ specified path edges gives $V_{m-j}$, so
+$\rank H_E=c(m,|E|)$ by inclusion--exclusion. Requiring $j$ specified
+unmarked singletons gives the same count by deletion. In particular
+\[
+ n_m=c(m,\max(m-1,0)),\quad h_m=c(m,\lfloor m/2\rfloor),\quad f_m=c(m,m).
+\]
+The first two choices correspond to the path and the alternating matching.
+Pascal's identity gives $n_m=f_m+f_{m-1}$ for $m\ge1$.
+
+\newpage
+\titleline{Triangular strips}
+\topic{3 \quad One site at a time}
+Set $H=P_1\cdots P_{L-1}$, $W=\im H$ and $U_i=D_i+x_iI$.
+Only the longitudinal weights $x_i$ vary. The transverse and diagonal edges
+retain their chromatic weight $-1$. In the convention of [2] the full operator is
+\[
+ V_{\tri}H=U_1P_1U_2P_2\cdots U_{L-1}P_{L-1}U_L H .
+\]
+The rightmost factor acts first. By Section 2 the reduced transfer on $W$
+is the product $S_1\cdots S_L$, where $S_i=H U_i|_W$.
+Indeed, expand $H U_1 H U_2 H\cdots H U_L H$. Each $P_j$ commutes with
+every $U_i$ except possibly $U_j,U_{j+1}$. Its copies to the left and right
+of this pair collapse into the exterior projections by idempotence.
+One copy remains between $U_j$ and $U_{j+1}$, giving $H V_{\tri}H$.
+
+\tagline{The smaller space.}
+Delete site $i$ and retain precisely the path constraints not incident to
+$i$. Let $Y$ be the resulting projected space at width $L-1$. At an
+interior site, its two former neighbours are now consecutive but
+unconstrained. Define
+\[
+ A=H I_i:Y\to W,\qquad B=R_i|_W:W\to Y .
+\]
+The maps respect the retained constraints. We have $S_i=x_i I_W+AB$ and
+\begin{equation}
+ BA=R_i H I_i=
+ \begin{cases}
+  (q-1)I_Y, & i=1,L,\\
+  (q-2)I_Y+J, & 1<i<L ,
+ \end{cases} \label{eq:ba}
+\end{equation}
+where $J$ joins the former neighbours. In the expansion of the incident
+factors, deleting the inserted singleton pays $q$ with no join, yields
+the identity with one join, and connects the neighbours with both joins.
+The last term also vanishes correctly if the two neighbours carry distinct roots.
+
+\tagline{Counting the factors.}
+Let $r_i,s_i$ be the multiplicities of $q-1,q-2$ in \eqref{eq:ba}.
+At an interior site $J$ is an idempotent. Its image contracts to a path of
+width $L-2$ and its kernel restores the missing path constraint at width
+$L-1$. Therefore
+\[
+ (r_i,s_i)=
+ \begin{cases}
+ (n_{L-1},0), & i=1,L,\\
+ (n_{L-2},n_{L-1}), & 1<i<L .
+ \end{cases}
+\]
+Since $BA$ is invertible for generic $q$, $A$ is injective and $r_i+s_i\le n_L$.
+Sylvester's determinant identity now gives
+\begin{equation}
+ \det S_i=x_i^{n_L-r_i-s_i}
+          (x_i+q-1)^{r_i}(x_i+q-2)^{s_i}.
+ \label{eq:weighted}
+\end{equation}
+Multiplying these expressions gives the inhomogeneous determinant.
+Setting every $x_i=-1$ gives \eqref{eq:tri}, including its sign.
+\hfill$\square$
+\newpage
+\titleline{Odd-width honeycomb strips}
+\topic{4 \quad Moving a free site across a matching}
+Write $L=2m+1$, $U_i=D_i-I$, $V=\prod_i U_i$. Let $H_o,H_e$ impose the
+disjoint pairs starting at odd and even indices, respectively.
+The full transfer is $V H_e V H_o$. Its compression factors through
+$\im H_o\to\im H_e\to\im H_o$, with half-steps $H_e V$ and $H_o V$.
+
+Start with the odd matching and update sites from $L$ down to $1$.
+At each odd site the site is free. At an even site $b$ write
+$a=b-1$, $c=b+1$. Apply $U_b$ and then impose the pair $bc$ in place of
+$ab$. For example at width five the constraints change as
+\[
+ (12)(34)\ \longrightarrow\ (12)(45)\ \longrightarrow\ (23)(45).
+\]
+A new pair touches no later update in the sweep. Hence every new projection
+can be moved to the output, giving exactly $H_e V$. The reverse sweep
+updates from $1$ to $L$ and returns along the same sequence of spaces.
+Use the same basis each time a space is visited.
+
+\tagline{Free updates.}
+Here the image of $D_i$ is obtained by inserting a singleton into the
+remaining perfect matching of width $L-1$, so it has dimension $h_{L-1}$.
+As $D_i^2=qD_i$, the determinant of $U_i$ is
+$\pm(q-1)^{h_{L-1}}$. The sign cancels on the return trip.
+
+\tagline{A paired shift.}
+In the space $X$ constrained by the other $m-1$ pairs, put
+$J_o=J_{ab}$, $J_e=J_{bc}$, $P_\nu=I-J_\nu$ and $U=U_b$.
+On deleting $b$ one obtains $Y$ with the other pairs intact.
+Write $I_b,R_b$ for insertion and deletion and set $r=\dim Y$.
+The two decompositions are
+\[
+ X=P_\nu X\oplus J_\nu X,\qquad
+ C_\nu=J_\nu I_b:Y\xrightarrow{\ \sim\ }J_\nu X,\qquad R_b C_\nu=I_Y .
+\]
+Indeed, duplicating the appropriate neighbour of $b$ and deleting the
+duplicate are inverse operations. In particular $\rank D_b=r$,
+$\det U=\pm(q-1)^r$ and $U^{-1}=D_b/(q-1)-I$.
+
+Take $U$ in the old input and new output bases, using $C_o,C_e$ for the
+complements. Its leading block is the desired shift $P_eU|_{P_o X}$.
+Jacobi's complementary minor identity makes its determinant the full
+mixed-basis determinant times the determinant of the trailing inverse block.
+The latter block is
+\begin{equation}
+ C_o^{-1}J_o U^{-1} C_e=(q-1)^{-1}I_Y-J_{ac}.
+ \label{eq:inverse}
+\end{equation}
+Indeed $J_o D_b C_e=C_o$, and joining the duplicate of $c$ to $a$ gives
+$J_o C_e=C_o J_{ac}$. Contracting $a,c$ in $Y$ leaves width $L-2$ with
+$m-1$ constraints, hence $\rank J_{ac}=h_{L-2}$.
+The block determinant is $(q-1)^{-r}(2-q)^{h_{L-2}}$ in either direction.
+
+On the return trip the old and new bases trade places. Thus the two full
+mixed-basis determinants multiply to $(\det U)^2$, and the two shifts
+together contribute
+\[
+ (\det U)^2 \big[(q-1)^{-r}(2-q)^{h_{L-2}}\big]^2=(q-2)^{2h_{L-2}}.
+\]
+There are $m$ paired shifts and $m+1$ paired free updates.
+Multiplying gives \eqref{eq:hc}.\hfill$\square$
+
+\newpage
+\titleline{Square strips at one colour}
+\topic{5 \quad The kernel and its first variation}
+With $H,W$ as in Section 3 the reduced square transfer is
+$T_{\sq}(q)=H\prod_i(D_i(q)-I)|_W$. Near $q=1$ let $E_i(q)=D_i(q)/q$.
+These commuting idempotents give mutually annihilating projections
+\[
+ Q_S(q)=\prod_{i\in S} E_i(q)\prod_{j\notin S}(I-E_j(q)),
+ \qquad O(q)=Q_\varnothing(q),\qquad Q_i(q)=Q_{\{i\}}(q).
+\]
+They sum over all $S$ to the identity. Suppress $q$ at $1$, where $E_i=D_i$.
+The image of $\prod_{i\in S}D_i$ is spanned by partitions with
+unmarked singletons at all sites of $S$. Taking traces and using
+inclusion--exclusion gives $\rank O=f_L$ and $\rank Q_i=f_{L-1}$.
+
+\tagline{A propagation argument.}
+Put $K=W\cap\ker O$ and write $x_S=Q_S x$ for $0\ne x\in K$.
+Choose a nonzero component with $|S|$ minimal, say $k\ge1$.
+For $j=i+1$, the identity $Q_S J_i x=0$ involves only components
+agreeing with $S$ outside $\{i,j\}$, since $D_\ell$ commutes with $J_i$
+there. If $i,j\in S$, minimality leaves only $x_S$, giving
+$0=Q_S J_i x_S=x_S$ by $D_iJ_iD_i=D_i$, a contradiction.
+
+If exactly one endpoint, say $i$, belongs to $S$, the component with neither
+vanishes by minimality. The component $x_{S\cup\{j\}}$ with both also
+contributes zero, since $Q_S J_i D_i=Q_S$ and $Q_S D_j=0$.
+Thus for $S'$ obtained by interchanging the endpoints,
+\begin{equation}
+ x_S=-Q_S J_i x_{S'}. \label{eq:prop}
+\end{equation}
+The same reasoning holds with $i,j$ interchanged. Adjacent swaps connect
+all $k$-subsets, so all these components are nonzero. For $k\ge2$ some
+would have adjacent elements. Hence $k=1$ and $Q_1|_K$ is injective.
+
+Since $\dim K\ge n_L-f_L=f_{L-1}=\rank Q_1$, the restriction
+$Q_1:K\to\im Q_1$ is an isomorphism and $OW=\im O$.
+
+\tagline{Left and right kernels.}
+The same argument for the transposes gives the analogous isomorphism for
+$K^\vee=\im H^t\cap\ker O^t$. In particular $\rank HO=\rank O$,
+so $H$ is injective on $\im O$. Consequently $K$ is exactly the kernel
+of $T_{\sq}(1)$, and $K^\vee$ represents its left kernel under the
+natural pairing of $\im H^t$ with $W$. For any idempotent $P$,
+$\im P^t$ identifies with the dual of $\im P$ by restriction. Indeed,
+a functional $y^t=y^tP$ is determined by its values on $\im P$,
+and every functional there extends by composition with $P$.
+
+\tagline{Pairing the singleton components.}
+For $x\in K$ and $y\in K^\vee$, applying \eqref{eq:prop} to each side gives
+\[
+ y^t Q_i x=-y^t Q_i J_i Q_{i+1} x=y^t Q_{i+1} x .
+\]
+It follows that $\sum_i y^t Q_i x=L\,y^t Q_1 x$ is a perfect pairing.
+Indeed $\im Q_1^t$ and $\im Q_1$ are in perfect duality, and both
+restriction maps above are isomorphisms.
+
+\newpage
+\titleline{Determinant order and checks}
+\topic{6 \quad Completing the square-lattice proof}
+Set $\epsilon=q-1$. Each factor $I-D_i(q)$ equals
+$(I-E_i(q))-\epsilon E_i(q)$, so on the fixed space $W$,
+\[
+ (-1)^L T_{\sq}(q)=
+ H\left(O(q)-\epsilon\sum_i Q_i(q)\right)\big|_W+O(\epsilon^2).
+\]
+Differentiating $O(q)^2=O(q)$ shows that $O'(1)$ maps $\ker O$ into
+$\im O$. Thus for $x\in K$ and $y\in K^\vee$ the derivative satisfies
+\[
+ y^t T_{\sq}'(1)x=(-1)^{L+1} L\,y^t Q_1 x .
+\]
+The pairing is perfect by Section 5. In particular the first derivative
+maps the kernel isomorphically to the cokernel after quotienting by the
+image of $T_{\sq}(1)$.
+
+For clarity, choose constant input and output bases putting the matrix at
+$q=1$ into block form $\operatorname{diag}(I_{f_L},0_{f_{L-1}})$.
+The off-diagonal blocks are $O(\epsilon)$, and the bottom-right block is
+$\epsilon C+O(\epsilon^2)$ with $C$ invertible by the preceding argument.
+Its Schur complement against the upper-left block still starts with
+$\epsilon C$. Taking determinants proves \eqref{eq:sq}.\hfill$\square$
+
+\topic{7 \quad Reproducibility}
+For $L=5$, $d=1$ one has $(n_5,n_4,n_3)=(21,9,4)$ and
+$(h_5,h_4,h_3)=(43,13,6)$. Equations \eqref{eq:tri}--\eqref{eq:sq} give
+\[
+ \det T_{\tri}=(q-2)^{30}(q-3)^{27},\qquad
+ \det T_{\hc}=(q-1)^{78}(q-2)^{24},\qquad
+ \ord_{q=1}\det T_{\sq}=6 .
+\]
+The supplied \texttt{verify.py} enumerates the full rooted partitions, applies
+the products of [2] and retains the allowed rows and columns. It uses
+fraction-free elimination. For the square case it tests both rank and
+the rank of the block matrix with $T(1)$ on each diagonal, $L!\,T'(1)$
+above and zero below. The latter rank must be $n_L+f_L$.
+The option \texttt{--certify} uses one more evaluation point than a degree
+bound in $q$ for each tested triangular and honeycomb determinant.
+These finite checks supplement the proofs.
+
+\tagline{Status.}
+Prepared with OpenAI Codex. This AI-generated note has not undergone
+peer review. No priority claim is made.
+
+\topic{References}
+{\small\setlength{\parskip}{4pt}
+\newcommand{\entry}[2]{\par\hangindent=1.9em\hangafter=1\noindent
+ \makebox[1.9em][l]{[#1]}#2\par}
+\entry{1}{S.-C. Chang and R. Shrock.
+\doi{10.1016/j.physa.2004.08.010}{Transfer matrices for the zero-temperature Potts
+antiferromagnet on cyclic and M\"obius lattice strips}.
+\arx{cond-mat/0404373}, Secs.~II and VIII.}
+\entry{2}{S.-C. Chang and R. Shrock.
+\doi{10.1016/j.physa.2004.08.023}{Transfer matrices for the partition function of the
+Potts model on cyclic and M\"obius lattice strips}. \arx{cond-mat/0404524}, Sec.~II.}
+\entry{3}{J. L. Jacobsen and J. Salas.
+\doi{10.1007/s10955-005-8077-8}{Transfer matrices and partition-function zeros for
+antiferromagnetic Potts models IV. Chromatic polynomial with cyclic boundary conditions}.
+\arx{cond-mat/0407444}.}
+\entry{4}{S.-C. Chang and R. Shrock.
+\doi{10.1016/S0378-4371(01)00150-9}{Structural properties of Potts model partition
+functions and chromatic polynomials for lattice strips}. \arx{cond-mat/0005232}.}
+}
+\end{document}
